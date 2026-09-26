@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uzay Gemisi Simülasyonu</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- Gezegen etiketleri -->
+  <div id="labels"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="crosshair"></div>
+    <div id="prograde" title="Hız vektörü"></div>
+    <div id="stick"></div>
+
+    <div id="target-box" class="panel">
+      <div class="panel-title">HEDEF <span class="key">TAB</span></div>
+      <div id="target-name">—</div>
+      <div class="row"><span>Tür</span><b id="target-type">—</b></div>
+      <div class="row"><span>Yarıçap</span><b id="target-radius">—</b></div>
+      <div class="row"><span>Mesafe</span><b id="target-dist">—</b></div>
+      <div class="row"><span>Yaklaşma</span><b id="target-closing">—</b></div>
+      <div class="row"><span>Yüzey çekimi</span><b id="target-grav">—</b></div>
+    </div>
+
+    <div id="map-box" class="panel">
+      <div class="panel-title">SİSTEM HARİTASI <span class="key">M</span></div>
+      <canvas id="map" width="220" height="220"></canvas>
+    </div>
+
+    <div id="warnings">
+      <div id="warn-gravity" class="warn">⚠ YERÇEKİMİ KUYUSU — TURBO İLE KAÇ! <span class="key">SHIFT</span></div>
+      <div id="warn-atmo" class="warn">🔥 ATMOSFERE GİRİŞ</div>
+      <div id="warn-heat" class="warn">☀ AŞIRI ISI — YILDIZDAN UZAKLAŞ</div>
+      <div id="warn-collision" class="warn">⚠ ÇARPIŞMA!</div>
+      <div id="msg" class="info"></div>
+    </div>
+
+    <div id="bottom">
+      <div id="gauges">
+        <div class="gauge">
+          <label>GAZ</label>
+          <div class="bar vertical"><div id="bar-throttle"></div></div>
+        </div>
+        <div id="speed-box">
+          <div id="speed">0</div>
+          <div id="speed-unit">m/s</div>
+          <div id="mode">SEYİR</div>
+        </div>
+        <div class="gauge">
+          <label>TURBO</label>
+          <div class="bar vertical"><div id="bar-turbo"></div></div>
+        </div>
+        <div class="gauge">
+          <label>GÖVDE</label>
+          <div class="bar vertical"><div id="bar-hull"></div></div>
+        </div>
+      </div>
+      <div id="nearest">
+        <span id="near-name">—</span> · irtifa <b id="near-alt">—</b> · çekim <b id="near-g">—</b>
+      </div>
+    </div>
+
+    <div id="help-hint">Yardım: <span class="key">H</span></div>
+  </div>
+
+  <div id="help" class="panel hidden">
+    <div class="panel-title">KONTROLLER</div>
+    <table>
+      <tr><td>Fare</td><td>Yönlendirme (imleci merkezden uzaklaştır)</td></tr>
+      <tr><td>Ok tuşları</td><td>Yunuslama / sapma</td></tr>
+      <tr><td>A / D</td><td>Yuvarlanma (roll)</td></tr>
+      <tr><td>Q / E</td><td>Sapma (yaw)</td></tr>
+      <tr><td>W / S</td><td>Gazı artır / azalt</td></tr>
+      <tr><td>SHIFT (basılı)</td><td>TURBO — yerçekiminden kaçış</td></tr>
+      <tr><td>SPACE (basılı)</td><td>Fren</td></tr>
+      <tr><td>X</td><td>Gazı sıfırla</td></tr>
+      <tr><td>J</td><td>Hiperhız (yerçekimi kuyusu dışında)</td></tr>
+      <tr><td>T (basılı)</td><td>Hedefe otomatik yönel</td></tr>
+      <tr><td>TAB</td><td>Sonraki hedef</td></tr>
+      <tr><td>C</td><td>Kamera modu</td></tr>
+      <tr><td>Fare tekerleği</td><td>Kamera uzaklığı</td></tr>
+      <tr><td>M</td><td>Haritayı büyüt</td></tr>
+      <tr><td>P</td><td>Duraklat</td></tr>
+      <tr><td>R</td><td>Başlangıca dön</td></tr>
+      <tr><td>H</td><td>Bu pencere</td></tr>
+    </table>
+  </div>
+
+  <div id="warp-fx"></div>
+  <div id="flash"></div>
+
+  <div id="start-screen">
+    <h1>UZAY GEMİSİ<br /><span>SİMÜLASYONU</span></h1>
+    <p id="loading">Güneş sistemi oluşturuluyor…</p>
+    <button id="start-btn" disabled>BAŞLA</button>
+    <p class="small">
+      Gezegenlerin çok yakınına gidersen yerçekimi seni içine çeker.<br />
+      Kurtulmak için <b>SHIFT</b> ile turboyu ateşle. Uzun mesafeler için <b>J</b> ile hiperhıza geç.
+    </p>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
